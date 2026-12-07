@@ -28,6 +28,7 @@ Camera2D gCamera{};
 ShaderProgram gShader;
 Effects gFade({WINDOW_W/2.0f, WORLD_H/2.0f}, WINDOW_W, WORLD_H);
 float gAccumulator = 0;
+float gPreviousTicks = 0.0f;
 
 Sound optionalSound(const char *path)
 {
@@ -92,6 +93,7 @@ void initialise()
     gLevels[LEVEL_E] = new LevelE(gTrip);
     gLevels[MENU_SCENE] = new MenuScene(gTrip);
     switchToScene(MENU_SCENE);
+    gPreviousTicks = static_cast<float>(GetTime());
 }
 
 void processInput()
@@ -124,7 +126,11 @@ void update()
 {
     if (gAudio.train.frameCount) UpdateMusicStream(gAudio.train);
     if (gAudio.score.frameCount) UpdateMusicStream(gAudio.score);
-    gAccumulator += std::min(GetFrameTime(), 0.25f);
+    float ticks = static_cast<float>(GetTime());
+    float deltaTime = ticks - gPreviousTicks;
+    gPreviousTicks = ticks;
+
+    gAccumulator += deltaTime;
     while (gAccumulator >= STEP) {
         gCurrentScene->update(STEP);
         gFade.update(STEP, nullptr);
