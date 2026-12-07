@@ -176,7 +176,7 @@ void LevelB::choose(int option)
         "CAL: I tried to call June, but the radio stopped working.",
         "NICO: How do I get down to you?",
         "CAL: There's a service gate on the platform. I can unlock it.",
-        "[A click comes from the gate across the platform.]",
+        "[A small click comes from the gate across the platform.]",
         "NICO: I should tell June someone answered the phone."
     });
 }

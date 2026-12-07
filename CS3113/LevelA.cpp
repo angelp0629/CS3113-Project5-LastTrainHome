@@ -166,6 +166,8 @@ const char *LevelA::hint() const
         return "Find June / check the next car";
 
     return "Last local / Bell Street";
+
+    if (mTrip.chaseFinished) return "Talk to June / first car platform door";
 }
 
 void LevelA::interact()

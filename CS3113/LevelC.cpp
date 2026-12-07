@@ -41,7 +41,7 @@ namespace
 
 void LevelC::initialise()
 {
-    const int columns = 44, rows = 22;
+    const int columns = 44, rows = sizeof(PLAN) / sizeof(PLAN[0]);
     // Two 8-pixel tiles from platform.png. The floor plan is original.
     const unsigned int wall = 1, floor = 1 + 9*29 + 12;
     mTiles.clear();
